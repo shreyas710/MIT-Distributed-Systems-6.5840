@@ -6,24 +6,44 @@ package mr
 // remember to capitalize all names.
 //
 
-import "os"
-import "strconv"
-
-//
-// example to show how to declare the arguments
-// and reply for an RPC.
-//
-
-type ExampleArgs struct {
-	X int
-}
-
-type ExampleReply struct {
-	Y int
-}
+import (
+	"os"
+	"strconv"
+	"time"
+)
 
 // Add your RPC definitions here.
+type Task int
 
+const (
+	EXIT Task = iota
+	WAIT
+	MAP
+	REDUCE
+)
+
+type Status int
+
+const (
+	UNASSIGNED Status = iota
+	ASSIGNED
+	FINISHED
+)
+
+type MapReduceTask struct {
+	Task        Task
+	Status      Status
+	Timestamp   time.Time
+	Index       int
+	InputFiles  []string
+	OutputFiles []string
+}
+
+type RequestTaskReply struct {
+	TaskID  int
+	Task    MapReduceTask
+	NReduce int
+}
 
 // Cook up a unique-ish UNIX-domain socket name
 // in /var/tmp, for the coordinator.
